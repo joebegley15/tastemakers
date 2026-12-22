@@ -1,0 +1,200 @@
+/* Layout: a gig poster that scrolls. Night sky and ridge up top, then quiet typographic
+   sections on flat navy. Gold is the only loud color and carries the wordmark, the rules
+   and the one primary button. Single theme on purpose: the night is the brand.
+   --display and --text are set by next/font in layout.js. */
+:root {
+  --midnight: #0b1020;
+  --navy: #17213f;
+  --ridge: #0d1628;
+  --gold: #e3b373;
+  --gold-lt: #f2cf9c;
+  --head: #f4efe4;
+  --body: #b9c4df;
+  --muted: #8e9ab8;
+  --line: #2c3a62;
+  --display-stack: var(--display), "Arial Narrow", Impact, sans-serif;
+  --text-stack: var(--text), "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--midnight);
+  color: var(--body);
+  font: 300 17px/1.6 var(--text-stack);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold-lt); outline-offset: 3px; }
+h1, h2, h3 {
+  font-family: var(--display-stack);
+  color: var(--head);
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: 0.5px;
+}
+p { margin: 0; }
+.wrap { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 5vw, 56px) 0 0;
+  background: linear-gradient(176deg, #060a16 0%, #0b1020 38%, #16243f 72%, #1d2d4c 100%);
+}
+#stars { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-in {
+  position: relative; z-index: 2; text-align: center;
+  padding-bottom: clamp(78px, 11vw, 132px);
+}
+.eyebrow {
+  font-family: var(--display-stack); font-weight: 500;
+  font-size: clamp(0.72rem, 0.62rem + 0.4vw, 0.86rem);
+  letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold);
+  margin: 0 0 clamp(14px, 3vw, 26px);
+}
+.mark { width: 100%; max-width: 880px; margin: 0 auto; display: block; }
+.mark text { font-family: var(--display-stack); font-weight: 700; fill: var(--gold); }
+.tagline {
+  font-family: var(--display-stack); font-weight: 500; color: var(--head);
+  font-size: clamp(1.3rem, 1rem + 1.5vw, 2.1rem); line-height: 1.15;
+  margin: -2% auto 0; max-width: 28ch;
+}
+.tagline span {
+  display: block; color: var(--body); font-weight: 400;
+  font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.25rem); margin-top: 0.45em;
+}
+.ridge { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: auto; z-index: 1; display: block; }
+
+/* ---------- Next show ---------- */
+.next { background: var(--ridge); border-bottom: 1px solid var(--line); }
+.next-in {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: clamp(16px, 3vw, 40px); padding: clamp(22px, 3.5vw, 34px) 16px;
+}
+.next-label {
+  font-family: var(--display-stack); font-weight: 500; font-size: 0.78rem;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); width: 100%;
+}
+.next-date {
+  font-family: var(--display-stack); font-weight: 600; color: var(--head); line-height: 1;
+  font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.2rem); font-variant-numeric: tabular-nums;
+}
+.next-meta { flex: 1 1 260px; min-width: 0; }
+.next-meta b {
+  display: block; font-family: var(--display-stack); font-weight: 500;
+  color: var(--head); font-size: 1.1rem; letter-spacing: 0.5px;
+}
+.next-meta span { display: block; color: var(--muted); font-size: 0.95rem; }
+.next-meta span a { color: var(--gold); text-decoration: none; }
+.next-meta span a:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-block; padding: 14px 28px;
+  font-family: var(--display-stack); font-weight: 500; font-size: 0.95rem;
+  letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid var(--gold); color: var(--gold);
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--gold); color: #201707; }
+.btn--solid { background: var(--gold); color: #201707; }
+.btn--solid:hover { background: transparent; color: var(--gold); }
+
+/* ---------- Shared bands ---------- */
+section.band { padding: clamp(56px, 8vw, 104px) 0; scroll-margin-top: 24px; }
+.h2 {
+  font-weight: 600; text-transform: uppercase; line-height: 0.98;
+  font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.4rem); margin-bottom: clamp(22px, 3vw, 34px);
+}
+.rule { width: 96px; height: 3px; background: var(--gold); border: 0; margin: 0 0 clamp(22px, 3vw, 30px); }
+.lead {
+  font-size: clamp(1.05rem, 0.98rem + 0.5vw, 1.3rem); line-height: 1.5;
+  color: var(--head); font-weight: 300; max-width: 62ch;
+}
+.cols {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: clamp(20px, 3vw, 40px); margin-top: clamp(30px, 4vw, 48px);
+}
+.stat .n {
+  font-family: var(--display-stack); font-weight: 600; color: var(--gold);
+  font-size: clamp(3rem, 2.2rem + 3vw, 4.6rem); line-height: 0.9;
+  display: block; font-variant-numeric: tabular-nums;
+}
+.stat p { margin-top: 10px; color: var(--body); }
+
+/* ---------- Run of show ---------- */
+.run { background: var(--navy); border-block: 1px solid var(--line); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.step {
+  display: grid; grid-template-columns: minmax(92px, 118px) 1fr;
+  gap: clamp(14px, 3vw, 32px); padding: clamp(16px, 2.4vw, 24px) 0;
+  border-top: 1px solid var(--line); align-items: baseline;
+}
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step time {
+  font-family: var(--display-stack); font-weight: 600; color: var(--gold);
+  letter-spacing: 0.06em; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
+  font-variant-numeric: tabular-nums;
+}
+.step h3 { font-weight: 500; font-size: 1.12rem; letter-spacing: 0.4px; text-transform: uppercase; }
+.step p { color: var(--muted); margin-top: 5px; max-width: 58ch; }
+@media (max-width: 460px) { .step { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ---------- Two-up cards ---------- */
+.two {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: clamp(28px, 5vw, 64px);
+}
+.card h3 { font-weight: 500; font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
+.card p + p { margin-top: 12px; }
+.card .btn { margin-top: 22px; }
+.addr { display: block; margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+.addr a { color: var(--gold); text-decoration: none; }
+.addr a:hover { text-decoration: underline; }
+
+/* ---------- Partners ---------- */
+.partners { background: var(--ridge); border-block: 1px solid var(--line); }
+.current { text-align: center; padding-bottom: clamp(28px, 4vw, 40px); border-bottom: 1px solid var(--line); }
+.current .kicker {
+  font-family: var(--display-stack); font-weight: 500; font-size: 0.74rem;
+  letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+}
+.sponsor-row {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline;
+  gap: clamp(20px, 5vw, 64px);
+}
+.sponsor-name {
+  font-family: var(--display-stack); font-weight: 600; color: var(--head); letter-spacing: 1px;
+  font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem); line-height: 1.1; text-transform: uppercase;
+}
+.past { margin-top: clamp(28px, 4vw, 40px); text-align: center; }
+.past .kicker {
+  font-family: var(--display-stack); font-weight: 500; font-size: 0.74rem;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
+}
+.logos {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 46px);
+  font-family: var(--display-stack); font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--body);
+  font-size: clamp(0.95rem, 0.88rem + 0.4vw, 1.2rem);
+}
+
+/* ---------- Footer ---------- */
+footer { padding: clamp(40px, 6vw, 64px) 0 clamp(32px, 5vw, 48px); }
+.foot { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline; justify-content: space-between; }
+.foot .wordmark {
+  font-family: var(--display-stack); font-weight: 700; letter-spacing: 3px;
+  color: var(--gold); font-size: 1.2rem; text-transform: uppercase;
+}
+.foot p { color: var(--muted); font-size: 0.9rem; }
+.foot a { color: var(--body); text-decoration: none; }
+.foot a:hover { color: var(--gold); }
