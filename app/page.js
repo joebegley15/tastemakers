@@ -5,7 +5,6 @@ import {
   INSTAGRAM,
   INSTAGRAM_HANDLE,
   NEXT_SHOW,
-  PAST_SPONSORS,
   RUN_OF_SHOW,
   SPONSORS,
 } from "./site";
@@ -123,7 +122,7 @@ export default function Home() {
                 You get the stage to yourself, three investors asking real questions, and an edited episode plus
                 clips you can use afterwards.
               </p>
-              <a className="btn btn--solid" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
+              <a className="btn" href={APPLY_URL} target="_blank" rel="noopener noreferrer">
                 Apply to pitch
               </a>
               <span className="addr">
@@ -160,14 +159,6 @@ export default function Home() {
                 <p className="sponsor-name" key={name}>
                   {name}
                 </p>
-              ))}
-            </div>
-          </div>
-          <div className="past">
-            <p className="kicker">Previously backed by</p>
-            <div className="logos">
-              {PAST_SPONSORS.map((name) => (
-                <span key={name}>{name}</span>
               ))}
             </div>
           </div>

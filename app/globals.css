@@ -163,7 +163,7 @@ section.band { padding: clamp(56px, 8vw, 104px) 0; scroll-margin-top: 24px; }
 
 /* ---------- Partners ---------- */
 .partners { background: var(--ridge); border-block: 1px solid var(--line); }
-.current { text-align: center; padding-bottom: clamp(28px, 4vw, 40px); border-bottom: 1px solid var(--line); }
+.current { text-align: center; }
 .current .kicker {
   font-family: var(--display-stack); font-weight: 500; font-size: 0.74rem;
   letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
@@ -175,17 +175,6 @@ section.band { padding: clamp(56px, 8vw, 104px) 0; scroll-margin-top: 24px; }
 .sponsor-name {
   font-family: var(--display-stack); font-weight: 600; color: var(--head); letter-spacing: 1px;
   font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem); line-height: 1.1; text-transform: uppercase;
-}
-.past { margin-top: clamp(28px, 4vw, 40px); text-align: center; }
-.past .kicker {
-  font-family: var(--display-stack); font-weight: 500; font-size: 0.74rem;
-  letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px;
-}
-.logos {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 4vw, 46px);
-  font-family: var(--display-stack); font-weight: 500; letter-spacing: 1.5px;
-  text-transform: uppercase; color: var(--body);
-  font-size: clamp(0.95rem, 0.88rem + 0.4vw, 1.2rem);
 }
 
 /* ---------- Footer ---------- */

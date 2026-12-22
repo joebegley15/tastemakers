@@ -18,8 +18,6 @@ export const NEXT_SHOW = {
 
 export const SPONSORS = ["Rho", "Delta Air Lines"];
 
-export const PAST_SPONSORS = ["DoiT", "Eberly", "Northshore Media", "Q-Branch"];
-
 export const RUN_OF_SHOW = [
   {
     time: "6:30 PM",
